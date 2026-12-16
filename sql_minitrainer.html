@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL-тренажёр — SELECT и WHERE</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;margin:0;padding:24px}
+main{max-width:780px;margin:auto;background:white;border-radius:18px;padding:28px;box-shadow:0 8px 28px #17203318}
+h1{margin:0 0 8px;color:#174a7e} .sub{color:#596579;margin-bottom:22px}
+.progress{height:9px;background:#e7edf5;border-radius:9px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;background:#2586c8;width:0}
+.q{font-size:20px;font-weight:bold;margin:18px 0}
+.opt{display:block;border:1px solid #ccd6e2;border-radius:10px;padding:12px;margin:9px 0;cursor:pointer}
+.opt:hover{background:#f1f7fc}.opt input{margin-right:10px}
+button{background:#1769aa;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{padding:14px;border-radius:10px;margin-top:14px;display:none}.good{background:#e7f7ed;color:#17633a}.bad{background:#fff1e8;color:#8b421d}
+.small{font-size:14px;color:#596579}.result{font-size:20px;font-weight:bold;margin-top:16px}
+</style></head><body><main>
+<h1>Мини-тренажёр: SQL-запросы в MySQL</h1>
+<div class="sub">Тема: SELECT и WHERE · 5 вопросов · Выбери ответ и получи объяснение.</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="small" id="counter"></div><div class="q" id="question"></div><div id="answers"></div>
+<button id="check">Проверить ответ</button> <button id="next" disabled>Следующий вопрос</button>
+<div class="feedback" id="feedback"></div><div class="result" id="result"></div>
+<script>
+const qs=[
+{q:"Какая команда SQL используется для получения данных из таблицы?",a:["SELECT","DELETE","UPDATE"],c:0,e:"SELECT выбирает и выводит данные из одной или нескольких таблиц."},
+{q:"Для чего используется WHERE?",a:["Для сортировки строк","Для отбора строк по условию","Для удаления таблицы"],c:1,e:"WHERE задаёт условие отбора. В результат попадают только строки, которые ему соответствуют."},
+{q:"Какой запрос покажет все столбцы таблицы Students?",a:["SELECT * FROM Students;","SHOW Students;","SELECT Students *;"],c:0,e:"Звёздочка * означает выбор всех столбцов таблицы Students."},
+{q:"Как выбрать студентов старше 18 лет, если возраст хранится в поле age?",a:["SELECT * FROM Students WHERE age > 18;","SELECT age > 18 FROM Students;","WHERE Students age 18;"],c:0,e:"Условие age > 18 записывается после WHERE. Знак > означает «больше»."},
+{q:"Нужно найти студентов ровно 18 лет. Какое условие подходит?",a:["age > 18","age < 18","age = 18"],c:2,e:"Знак = проверяет равенство. Поэтому для возраста ровно 18 лет используется age = 18."}
+];
+let i=0,score=0,done=false;
+const $=id=>document.getElementById(id);
+function render(){done=false;$("feedback").style.display="none";$("next").disabled=true;$("check").disabled=false;$("counter").textContent=`Вопрос ${i+1} из ${qs.length}`;$("bar").style.width=(i/qs.length*100)+"%";$("question").textContent=qs[i].q;$("answers").innerHTML=qs[i].a.map((x,j)=>`<label class="opt"><input type="radio" name="ans" value="${j}">${x}</label>`).join("");}
+$("check").onclick=()=>{if(done)return;let v=document.querySelector('input[name="ans"]:checked');if(!v){$("feedback").className="feedback bad";$("feedback").textContent="Сначала выбери один ответ."; $("feedback").style.display="block";return;}done=true;let ok=+v.value===qs[i].c;if(ok)score++;$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=(ok?"Верно! ":"Пока неверно. ")+qs[i].e;$("feedback").style.display="block";$("check").disabled=true;$("next").disabled=false;};
+$("next").onclick=()=>{if(i<qs.length-1){i++;render();}else{$("question").textContent="Тренажёр завершён!";$("answers").innerHTML="";$("check").style.display="none";$("next").style.display="none";$("counter").textContent="Результат";$("bar").style.width="100%";$("feedback").style.display="none";$("result").textContent=`Ваш результат: ${score} из ${qs.length}. ${score>=4?"Отличная работа!":"Повтори SELECT и WHERE, затем пройди тест ещё раз."}`;}};
+render();
+</script></main></body></html>
